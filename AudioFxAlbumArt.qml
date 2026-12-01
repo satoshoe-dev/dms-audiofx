@@ -3,7 +3,7 @@
 // Own copy of the logic from DMS 1.6 `Widgets/DankAlbumArt.qml`, which
 // DMS 2.0 removed without a replacement. Without the blob halo and the
 // animated Apple Music cover (the disc draws its own visualizer). The round
-// crop uses Quickshell's ClippingRectangle instead of DankCircularImage, so
+// crop uses Quickshell's ClippingRectangle instead of DCircularImage, so
 // the file loads the same way under DMS 1.6 and 2.0.
 
 import QtQuick
@@ -11,6 +11,7 @@ import Quickshell.Widgets
 import Quickshell.Services.Mpris
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Item {
     id: root
@@ -121,7 +122,7 @@ Item {
             }
         }
 
-        DankIcon {
+        DIcon {
             anchors.centerIn: parent
             visible: !mainImage.visible
             name: "album"
