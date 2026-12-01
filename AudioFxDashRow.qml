@@ -20,6 +20,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Rectangle {
     id: row
@@ -79,7 +80,7 @@ Rectangle {
         anchors.centerIn: parent
         spacing: Theme.spacingS
 
-        DankToggle {
+        DToggle {
             anchors.verticalCenter: parent.verticalCenter
             checked: row.switchedOn
             hideText: true
@@ -102,7 +103,7 @@ Rectangle {
                 anchors.centerIn: parent
                 spacing: Theme.spacingXS
 
-                DankIcon {
+                DIcon {
                     anchors.verticalCenter: parent.verticalCenter
                     name: "show_chart"
                     size: Theme.iconSize - 6
@@ -145,7 +146,7 @@ Rectangle {
                 anchors.centerIn: parent
                 spacing: Theme.spacingXS
 
-                DankIcon {
+                DIcon {
                     anchors.verticalCenter: parent.verticalCenter
                     name: "bar_chart"
                     size: Theme.iconSize - 6
