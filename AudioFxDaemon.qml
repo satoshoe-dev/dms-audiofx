@@ -93,6 +93,53 @@ Item {
     // The player disc is a DMS desktop widget (AudioFxDiscDesktop.qml), it has
     // no windows here.
 
+    // ------------------------------------------------------------ surfaces
+    // Screens the glow and visualizer surfaces are created on. niri stacks
+    // surfaces of the same layer in creation order. After a resume or a
+    // monitor change DMS recreates its wallpaper surfaces, which then lie above
+    // ours and hide them (issue #1). So ours are taken down and created again
+    // once DMS is done: its recovery runs about 3 s after resume (800 + 2000 ms)
+    // and up to 4 s after a screen change (debounce and cooldown). Qt's
+    // placeholder screen (no name) gets no surface, as in DMS.
+    property var surfaceScreens: daemon.realScreens()
+
+    function realScreens() {
+        return Quickshell.screens.filter(s => !!s.name);
+    }
+
+    function recreateSurfaces() {
+        daemon.surfaceScreens = [];
+        recreateTimer.restart();
+    }
+
+    Timer {
+        id: recreateTimer
+        interval: 5000
+        onTriggered: {
+            const screens = daemon.realScreens();
+            // still only the placeholder: wait for the outputs to come back
+            if (screens.length === 0) {
+                restart();
+                return;
+            }
+            daemon.surfaceScreens = screens;
+        }
+    }
+
+    Connections {
+        target: SessionService
+        function onSessionResumed() {
+            daemon.recreateSurfaces();
+        }
+    }
+
+    Connections {
+        target: Quickshell
+        function onScreensChanged() {
+            daemon.recreateSurfaces();
+        }
+    }
+
     // ---------------------------------------------------------------- glow
     // Glowing spots of the wallpaper pulse to the beat (AudioFxGlow.qml). A
     // full-screen surface of its own, also on `background` in the backdrop
@@ -130,7 +177,7 @@ Item {
     Variants {
         id: glowScreens
 
-        model: Quickshell.screens
+        model: daemon.surfaceScreens
 
         delegate: PanelWindow {
             id: glowWindow
@@ -210,7 +257,7 @@ Item {
     }
 
     Variants {
-        model: Quickshell.screens
+        model: daemon.surfaceScreens
 
         delegate: PanelWindow {
             id: visualizerWindow
