@@ -38,7 +38,7 @@ La portada se puede teñir con el color de acento de DMS («Teñir con el color 
 
 ## Requisitos
 
-- DankMaterialShell 1.6.1 o posterior
+- DankMaterialShell 2.0.0 o posterior
 - cava
 - Para el resplandor: python3 con numpy y Pillow
 

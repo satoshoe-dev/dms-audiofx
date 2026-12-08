@@ -38,7 +38,7 @@ Das Titelbild lässt sich in der DMS-Akzentfarbe einfärben („In der Akzentfar
 
 ## Voraussetzungen
 
-- DankMaterialShell 1.6.1 oder neuer
+- DankMaterialShell 2.0.0 oder neuer
 - cava
 - Für den Glow: python3 mit numpy und Pillow
 

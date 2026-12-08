@@ -38,7 +38,7 @@ La copertina si può colorare con il colore d’accento di DMS («Colora con il 
 
 ## Requisiti
 
-- DankMaterialShell 1.6.1 o successivo
+- DankMaterialShell 2.0.0 o successivo
 - cava
 - Per il bagliore: python3 con numpy e Pillow
 

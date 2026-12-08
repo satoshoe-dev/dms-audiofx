@@ -38,7 +38,7 @@
 
 ## 要求
 
-- DankMaterialShell 1.6.1 或更高版本
+- DankMaterialShell 2.0.0 或更高版本
 - cava
 - 辉光需要：带 numpy 和 Pillow 的 python3
 

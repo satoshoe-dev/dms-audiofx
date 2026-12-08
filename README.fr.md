@@ -38,7 +38,7 @@ La pochette peut être teintée avec la couleur d’accent de DMS (« Teinter av
 
 ## Prérequis
 
-- DankMaterialShell 1.6.1 ou plus récent
+- DankMaterialShell 2.0.0 ou plus récent
 - cava
 - Pour la lueur : python3 avec numpy et Pillow
 

@@ -38,7 +38,7 @@ A capa pode ser tingida com a cor de destaque do DMS (“Tingir com a cor de des
 
 ## Requisitos
 
-- DankMaterialShell 1.6.1 ou mais recente
+- DankMaterialShell 2.0.0 ou mais recente
 - cava
 - Para o brilho: python3 com numpy e Pillow
 

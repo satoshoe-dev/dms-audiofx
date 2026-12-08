@@ -38,7 +38,7 @@ Pear Desktop (YouTube Music) を API サーバーを有効にして動かして�
 
 ## 動作要件
 
-- DankMaterialShell 1.6.1 以降
+- DankMaterialShell 2.0.0 以降
 - cava
 - グローを使う場合：numpy と Pillow を含む python3
 

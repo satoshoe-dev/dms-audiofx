@@ -38,7 +38,7 @@
 
 ## Требования
 
-- DankMaterialShell 1.6.1 или новее
+- DankMaterialShell 2.0.0 или новее
 - cava
 - Для свечения: python3 с numpy и Pillow
 
