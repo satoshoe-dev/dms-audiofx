@@ -28,15 +28,18 @@ layout(std140, binding = 0) uniform buf {
     vec4 b3;
 } ubuf;
 
+// GLSL ES 1.00 (picked by Qt on some drivers, NVIDIA among them) has no array
+// constructors and no implicit int/float casts, so this stays float-only
+float pick(float k) {
+    vec4 v = k < 4.0 ? ubuf.b0 : (k < 8.0 ? ubuf.b1 : (k < 12.0 ? ubuf.b2 : ubuf.b3));
+    float m = k - 4.0 * floor(k / 4.0);
+    return m < 0.5 ? v.x : (m < 1.5 ? v.y : (m < 2.5 ? v.z : v.w));
+}
+
 float band(float p) {
     float x = clamp(p, 0.0, 1.0) * 15.0;
-    int i = int(floor(x));
-    int j = min(i + 1, 15);
-    float a[16] = float[16](ubuf.b0.x, ubuf.b0.y, ubuf.b0.z, ubuf.b0.w,
-                            ubuf.b1.x, ubuf.b1.y, ubuf.b1.z, ubuf.b1.w,
-                            ubuf.b2.x, ubuf.b2.y, ubuf.b2.z, ubuf.b2.w,
-                            ubuf.b3.x, ubuf.b3.y, ubuf.b3.z, ubuf.b3.w);
-    return mix(a[i], a[j], fract(x));
+    float lo = floor(x);
+    return mix(pick(lo), pick(min(lo + 1.0, 15.0)), x - lo);
 }
 
 void main() {
