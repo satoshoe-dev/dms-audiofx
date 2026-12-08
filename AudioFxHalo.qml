@@ -165,6 +165,6 @@ Item {
             }
         }
 
-        fragmentShader: "file://" + Quickshell.shellDir + "/Shaders/qsb/blob.frag.qsb"
+        fragmentShader: Qt.resolvedUrl("shaders/blob.frag.qsb") // own copy, DMS 2.1 dropped it
     }
 }
